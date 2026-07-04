@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Storyteller</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">◆</span>
+      <span>Storyteller</span>
+    </div>
+    <div id="status" class="status">
+      <span class="dot" id="vb-dot"></span>
+      <span id="vb-text">checking Voicebox…</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Step 1: Upload -->
+    <section id="step-upload" class="card active">
+      <h1>Turn a book into a voiced storybook</h1>
+      <p class="sub">Upload a <code>.txt</code>, <code>.md</code>, or <code>.epub</code>. Each character gets its
+        own voice, with optional ambience underneath. Best with public-domain books or your own writing.</p>
+
+      <label id="drop" class="dropzone">
+        <input type="file" id="file" accept=".txt,.md,.epub" hidden />
+        <div class="drop-inner">
+          <div class="drop-icon">⬆</div>
+          <div><strong>Choose a book file</strong> or drop it here</div>
+          <div class="hint">.txt · .md · .epub</div>
+        </div>
+      </label>
+
+      <label class="row toggle">
+        <input type="checkbox" id="use-llm" checked />
+        <span>Use AI for smarter speaker detection <em id="llm-note">(if available)</em></span>
+      </label>
+
+      <div id="upload-error" class="error" hidden></div>
+    </section>
+
+    <!-- Step 2: Cast -->
+    <section id="step-cast" class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="book-title">Your book</h2>
+          <p class="sub" id="cast-summary"></p>
+        </div>
+        <button class="ghost" id="back-1">← New book</button>
+      </div>
+
+      <div class="cast-grid" id="cast-grid"></div>
+
+      <div class="ambience-row">
+        <label>Background ambience
+          <select id="ambience"></select>
+        </label>
+        <label>Narrator voice
+          <select id="narrator"></select>
+        </label>
+      </div>
+
+      <details class="script-preview">
+        <summary>Preview parsed script (<span id="line-count">0</span> lines)</summary>
+        <div id="script" class="script"></div>
+      </details>
+
+      <button class="primary big" id="generate">Generate audiobook →</button>
+    </section>
+
+    <!-- Step 3: Generate + Player -->
+    <section id="step-render" class="card">
+      <div class="card-head">
+        <h2 id="render-title">Generating…</h2>
+        <button class="ghost" id="back-2" hidden>← Edit cast</button>
+      </div>
+
+      <div id="progress-wrap">
+        <div class="bar"><div class="bar-fill" id="bar"></div></div>
+        <div class="progress-meta">
+          <span id="progress-count">0 / 0</span>
+          <span id="progress-msg" class="progress-msg"></span>
+        </div>
+        <p class="hint" id="speed-note"></p>
+      </div>
+
+      <div id="player" hidden>
+        <div class="done-badge">✓ Ready</div>
+        <audio id="audio" controls></audio>
+        <a id="download" class="ghost" download>Download MP3</a>
+      </div>
+
+      <div id="render-error" class="error" hidden></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

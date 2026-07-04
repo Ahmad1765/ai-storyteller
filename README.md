@@ -27,8 +27,18 @@ AI Storyteller is a **local-first audio production pipeline** that turns simple 
 - ⏸️ **Dramatic pauses** — control pacing with timed silence
 - 🎬 **Professional mixing** — auto-balanced output with loudness normalization via FFmpeg
 - 📖 **Chapter parser** — automatically convert raw book prose into voice-ready scripts using heuristic or local LLM attribution
+- 🌐 **Web app** — upload a book in the browser, assign character voices, and play the finished audiobook (see below)
 
 > Everything runs on your machine — no cloud APIs, no subscriptions, no data leaves your PC.
+
+### Two ways to use it
+
+| | Best for |
+|---|---|
+| 🌐 **Web app** (`webapp/`) | Uploading whole books, point-and-click voice casting, in-browser playback |
+| ⌨️ **CLI** (`storyteller.py` / `parse_chapter.py`) | Scripting, batch runs, fine control over the `.story.txt` format |
+
+Both share the same engine (parsing → voices → FFmpeg mixing) and the same Voicebox backend.
 
 ---
 
@@ -78,15 +88,21 @@ AI Storyteller is a **local-first audio production pipeline** that turns simple 
 
 ```
 ai-storyteller/
-├── storyteller.py          # Main pipeline: script → multi-voice audio
+├── storyteller.py          # CLI pipeline: script → multi-voice audio
 ├── parse_chapter.py        # Convert raw prose → .story.txt scripts
 ├── voices.json             # Voice cast & sound effect mappings
+├── webapp/                 # Local web app (upload → cast → generate → play)
+│   ├── server.py           #   FastAPI backend (upload, parse, jobs, serve audio)
+│   ├── core.py             #   Shared engine (parse → voices → FFmpeg mix)
+│   ├── static/             #   Browser UI (index.html, style.css, app.js)
+│   ├── data/               #   Runtime uploads & generated audio (git-ignored)
+│   └── README.md
 ├── stories/                # Story scripts (.story.txt format)
 │   └── lighthouse.story.txt
 ├── chapters/               # Raw prose input for the chapter parser
 │   └── test-chapter.txt
 ├── assets/
-│   ├── sfx/                # Sound effects (door creaks, etc.)
+│   ├── sfx/                # Sound effects & ambience (door creaks, storm, etc.)
 │   └── voice-refs/         # Reference audio for voice cloning
 ├── test-voicebox-api.ps1   # PowerShell smoke test for the Voicebox API
 └── .gitignore
@@ -100,7 +116,7 @@ ai-storyteller/
 
 | Requirement | Purpose |
 |---|---|
-| **Python 3.10+** | Runtime (no pip dependencies — stdlib only!) |
+| **Python 3.10+** | Runtime — the CLI uses only the standard library; the web app adds a few packages (see [Web App](#-web-app)) |
 | **[Voicebox](https://github.com/search?q=voicebox+desktop)** | Local TTS backend (runs on `127.0.0.1:17493`) |
 | **FFmpeg** | Audio mixing & encoding (must be on `PATH`) |
 
@@ -124,6 +140,39 @@ python storyteller.py stories/lighthouse.story.txt
 ```
 
 **3. Find your audiobook at** `output/lighthouse.story.mp3` 🎧
+
+---
+
+## 🌐 Web App
+
+A local, single-user website that wraps the whole pipeline: **upload a book → assign character voices → generate → play in the browser.** No `.story.txt` authoring required — it parses raw prose for you.
+
+### Extra prerequisites
+
+The web app needs a few Python packages (the CLI stays dependency-free):
+
+```bash
+pip install fastapi "uvicorn[standard]" python-multipart
+```
+
+### Run it
+
+```bash
+# 1. Start the Voicebox desktop app (API on port 17493)
+# 2. Launch the web server
+python webapp/server.py
+# 3. Open http://127.0.0.1:8080
+```
+
+### Flow
+
+1. **Upload** a `.txt`, `.md`, or `.epub` (EPUB text is extracted automatically). Best with public-domain books (e.g. [Project Gutenberg](https://www.gutenberg.org)) or your own writing.
+2. **Cast** — every detected character is auto-assigned a distinct voice; change any of them, pick a narrator, and optionally add a background ambience.
+3. **Generate** — a live progress bar as each line is synthesized, then an in-browser player and a download button.
+
+Finished audiobooks are written to `webapp/data/output/`. See [`webapp/README.md`](webapp/README.md) for API details and the path to a hosted/multi-user version.
+
+> **Content note:** generating audio of copyrighted books you don't hold the rights to is infringement. Stick to public-domain titles or your own text.
 
 ---
 
@@ -240,12 +289,15 @@ This will:
 
 ## 🗺️ Roadmap
 
+- [x] **Web UI for story upload and playback** — see [`webapp/`](webapp/)
+- [x] **Voice cloning from reference audio** — wired up via Voicebox (Chatterbox engine + reference samples)
+- [ ] GPU (CUDA) backend for near-instant, natural-sounding generation
+- [ ] LLM-based scene detection to auto-select ambience per scene
 - [ ] Multi-chapter batch processing
 - [ ] Background music layer support
-- [ ] Voice cloning from reference audio
-- [ ] Web UI for story editing and playback
 - [ ] SSML support for fine-grained speech control
 - [ ] Export to audiobook formats (M4B, chapters metadata)
+- [ ] Hosted / multi-user version (see `webapp/README.md`)
 
 ---
 

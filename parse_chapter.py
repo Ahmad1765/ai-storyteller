@@ -21,14 +21,21 @@ BASE = "http://127.0.0.1:17493"
 ROOT = Path(__file__).parent
 
 SPEECH_VERBS = (
+    # spoken attribution
     "said|asked|whispered|replied|shouted|muttered|answered|cried|called|"
     "murmured|snapped|growled|added|continued|began|warned|insisted|breathed|"
-    "hissed|yelled|screamed|stammered|sighed|laughed|agreed|admitted|observed"
+    "hissed|yelled|screamed|stammered|sighed|laughed|agreed|admitted|observed|"
+    "remarked|exclaimed|repeated|announced|declared|demanded|inquired|responded|"
+    # interior monologue: "…," thought Alice — attribute to the thinker, not the narrator
+    "thought|wondered|mused|realised|realized|remembered|decided|pondered|"
+    "reflected|reasoned|recalled|imagined|considered"
 )
-# voices handed to newly discovered characters, in order (gender-mixed)
+# Voices handed to newly discovered characters, in order (gender-mixed).
+# High-graded Kokoro voices only — low-graded ones (bf_alice, bm_daniel, grade D)
+# have pronunciation artifacts (spurious plurals: "wine" -> "wines").
 FALLBACK_VOICES = [
-    "bf_emma", "am_michael", "af_nicole", "bm_lewis", "af_sarah", "am_eric",
-    "bf_isabella", "am_onyx", "af_sky", "bm_daniel",
+    "af_bella", "am_michael", "af_heart", "am_fenrir", "af_nicole", "am_puck",
+    "bf_emma", "am_eric", "af_aoede", "am_onyx", "af_kore", "am_liam",
 ]
 
 

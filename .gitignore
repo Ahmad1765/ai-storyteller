@@ -3,6 +3,16 @@ build/
 output/
 test-output/
 
+# === Web App runtime data (uploads, generated audio, per-job work) ===
+webapp/data/
+
+# === Downloaded / generated source text ===
+# Raw full-book downloads (regenerable from Project Gutenberg, etc.)
+chapters/*-full.txt
+# Stray project-id scratch files
+*.pid
+.*_pid
+
 # === Python ===
 __pycache__/
 *.py[cod]
