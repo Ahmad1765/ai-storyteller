@@ -1,0 +1,8 @@
+# The Lighthouse - demo scene
+[ambience: storm]
+Narrator: The storm had chased them into the old lighthouse, and now the sea hammered the rocks below.
+[sfx: creak]
+Mira: Did you hear that? Something is moving down by the water. We are not alone out here.
+[pause: 0.8]
+Keeper: Aye, that would be the door, lass. This tower has been groaning at storms since before your grandmother was born.
+Narrator: But even as he spoke, the old keeper reached for the lamp, and his hand was trembling.

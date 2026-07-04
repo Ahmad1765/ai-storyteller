@@ -1,0 +1,33 @@
+{
+  "cast": {
+    "Narrator": {
+      "engine": "kokoro",
+      "voice": "am_adam",
+      "description": "Story narrator - male"
+    },
+    "Mira": {
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "description": "Female character voice"
+    },
+    "Keeper": {
+      "engine": "kokoro",
+      "voice": "bm_george",
+      "description": "Old lighthouse keeper - British male"
+    },
+    "Elena": {
+      "engine": "kokoro",
+      "voice": "bf_emma",
+      "description": "auto-cast from chapter parse"
+    },
+    "Tomas": {
+      "engine": "kokoro",
+      "voice": "am_michael",
+      "description": "auto-cast from chapter parse"
+    }
+  },
+  "sounds": {
+    "storm": "assets/sfx/sea-storm-ambience.mp3",
+    "creak": "assets/sfx/door-creak.mp3"
+  }
+}
